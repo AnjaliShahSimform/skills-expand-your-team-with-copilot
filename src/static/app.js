@@ -45,7 +45,7 @@ document.addEventListener("DOMContentLoaded", () => {
   let currentUser = null;
 
   // Email validation regex
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 
   // Time range mappings for the dropdown
   const timeRanges = {
@@ -852,14 +852,15 @@ document.addEventListener("DOMContentLoaded", () => {
       return false;
     }
 
-    // Basic email format check
+    // Check overall email format
     if (!emailRegex.test(email)) {
       showEmailError("Please enter a valid email address.");
       return false;
     }
 
-    // Enforce school domain
-    if (!email.endsWith("@mergington.edu")) {
+    // Enforce school domain — format check above guarantees a valid structure
+    const parts = email.split("@");
+    if (parts.length !== 2 || parts[1].toLowerCase() !== "mergington.edu") {
       showEmailError("Email must be a Mergington High School address (@mergington.edu).");
       return false;
     }
