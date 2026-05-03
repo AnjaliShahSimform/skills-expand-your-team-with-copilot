@@ -858,7 +858,7 @@ document.addEventListener("DOMContentLoaded", () => {
       return false;
     }
 
-    // Enforce school domain — use lastIndexOf to handle any edge cases
+    // Enforce school domain
     const domain = email.slice(email.lastIndexOf("@") + 1).toLowerCase();
     if (domain !== "mergington.edu") {
       showEmailError("Email must be a Mergington High School address (@mergington.edu).");
