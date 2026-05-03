@@ -451,6 +451,46 @@ button {
   text-align: center;
 }
 
+/* Form group and validation styles */
+.form-group {
+  margin-bottom: 12px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 500;
+  font-size: 0.85rem;
+  color: var(--text-primary);
+}
+
+.form-group input {
+  width: 100%;
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-size: 0.85rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: var(--primary-light);
+  box-shadow: 0 0 0 2px rgba(83, 75, 174, 0.15);
+}
+
+.form-group input.input-error {
+  border-color: var(--error);
+  box-shadow: 0 0 0 2px rgba(198, 40, 40, 0.15);
+}
+
+.field-error {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.78rem;
+  color: var(--error);
+}
+
 /* Hidden class - critical for showing/hiding elements */
 .hidden {
   display: none !important;

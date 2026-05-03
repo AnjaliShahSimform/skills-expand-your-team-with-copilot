@@ -658,6 +658,7 @@ document.addEventListener("DOMContentLoaded", () => {
     setTimeout(() => {
       registrationModal.classList.add("hidden");
       signupForm.reset();
+      clearEmailError();
     }, 300);
   }
 
@@ -671,6 +672,20 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("click", (event) => {
     if (event.target === registrationModal) {
       closeRegistrationModalHandler();
+    }
+  });
+
+  // Validate email on blur for real-time feedback
+  document.getElementById("email").addEventListener("blur", (event) => {
+    if (event.target.value.trim()) {
+      validateEmail(event.target);
+    }
+  });
+
+  // Clear email error as user types after an error is shown
+  document.getElementById("email").addEventListener("input", (event) => {
+    if (event.target.classList.contains("input-error")) {
+      clearEmailError();
     }
   });
 
@@ -811,6 +826,48 @@ document.addEventListener("DOMContentLoaded", () => {
     }, 5000);
   }
 
+  // Email validation helpers
+  function showEmailError(message) {
+    const emailInput = document.getElementById("email");
+    const emailError = document.getElementById("email-error");
+    emailInput.classList.add("input-error");
+    emailError.textContent = message;
+    emailError.classList.remove("hidden");
+  }
+
+  function clearEmailError() {
+    const emailInput = document.getElementById("email");
+    const emailError = document.getElementById("email-error");
+    emailInput.classList.remove("input-error");
+    emailError.textContent = "";
+    emailError.classList.add("hidden");
+  }
+
+  function validateEmail(emailInput) {
+    const email = emailInput.value.trim();
+
+    if (!email) {
+      showEmailError("Student email is required.");
+      return false;
+    }
+
+    // Basic email format check
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      showEmailError("Please enter a valid email address.");
+      return false;
+    }
+
+    // Enforce school domain
+    if (!email.endsWith("@mergington.edu")) {
+      showEmailError("Email must be a Mergington High School address (@mergington.edu).");
+      return false;
+    }
+
+    clearEmailError();
+    return true;
+  }
+
   // Handle form submission
   signupForm.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -824,7 +881,14 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    const email = document.getElementById("email").value;
+    const emailInput = document.getElementById("email");
+    const email = emailInput.value.trim();
+
+    // Validate email before submitting
+    if (!validateEmail(emailInput)) {
+      return;
+    }
+
     const activity = activityInput.value;
 
     try {

@@ -122,7 +122,7 @@
       <div class="modal-content">
         <span class="close-modal">&times;</span>
         <h3>Register for <span id="modal-activity-name"></span></h3>
-        <form id="signup-form">
+        <form id="signup-form" novalidate>
           <div class="form-group">
             <label for="email">Student Email:</label>
             <input
@@ -131,6 +131,7 @@
               required
               placeholder="your-email@mergington.edu"
             />
+            <span class="field-error hidden" id="email-error"></span>
           </div>
           <input type="hidden" id="activity" value="" />
           <button type="submit">Register</button>
