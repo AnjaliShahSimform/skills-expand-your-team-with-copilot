@@ -858,9 +858,9 @@ document.addEventListener("DOMContentLoaded", () => {
       return false;
     }
 
-    // Enforce school domain — format check above guarantees a valid structure
-    const parts = email.split("@");
-    if (parts.length !== 2 || parts[1].toLowerCase() !== "mergington.edu") {
+    // Enforce school domain — format check above guarantees exactly one '@'
+    const domain = email.split("@")[1].toLowerCase();
+    if (domain !== "mergington.edu") {
       showEmailError("Email must be a Mergington High School address (@mergington.edu).");
       return false;
     }
@@ -883,13 +883,14 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     const emailInput = document.getElementById("email");
-    const email = emailInput.value.trim();
 
     // Validate email before submitting
     if (!validateEmail(emailInput)) {
       return;
     }
 
+    // After validation, the email is guaranteed to be a valid trimmed value
+    const email = emailInput.value;
     const activity = activityInput.value;
 
     try {
