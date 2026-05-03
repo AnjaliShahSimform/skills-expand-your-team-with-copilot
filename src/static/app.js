@@ -858,13 +858,15 @@ document.addEventListener("DOMContentLoaded", () => {
       return false;
     }
 
-    // Enforce school domain — format check above guarantees exactly one '@'
-    const domain = email.split("@")[1].toLowerCase();
+    // Enforce school domain — use lastIndexOf to handle any edge cases
+    const domain = email.slice(email.lastIndexOf("@") + 1).toLowerCase();
     if (domain !== "mergington.edu") {
       showEmailError("Email must be a Mergington High School address (@mergington.edu).");
       return false;
     }
 
+    // Update the input with the trimmed, validated value
+    emailInput.value = email;
     clearEmailError();
     return true;
   }
