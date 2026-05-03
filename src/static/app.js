@@ -44,6 +44,9 @@ document.addEventListener("DOMContentLoaded", () => {
   // Authentication state
   let currentUser = null;
 
+  // Email validation regex
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
   // Time range mappings for the dropdown
   const timeRanges = {
     morning: { start: "06:00", end: "08:00" }, // Before school hours
@@ -677,9 +680,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Validate email on blur for real-time feedback
   document.getElementById("email").addEventListener("blur", (event) => {
-    if (event.target.value.trim()) {
-      validateEmail(event.target);
-    }
+    validateEmail(event.target);
   });
 
   // Clear email error as user types after an error is shown
@@ -852,7 +853,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // Basic email format check
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email)) {
       showEmailError("Please enter a valid email address.");
       return false;
